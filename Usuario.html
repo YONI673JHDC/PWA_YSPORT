@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Deportivo</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #00b09b;
+            box-shadow: 0 0 5px rgba(0,176,155,0.5);
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background: #00b09b;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #029e8c;
+        }
+
+        .icon-sport {
+            text-align: center;
+            font-size: 50px;
+            color: #00b09b;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            text-align: center;
+            color: #2ecc71;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="icon-sport">🏆</div>
+        <h2>Formulario Deportivo</h2>
+        <form id="formDeporte">
+            <label>Nombre del deportista:</label>
+            <input type="text" name="nombre" placeholder="nombre" required>
+
+            <label>Edad:</label>
+            <input type="number" name="edad" min="5" max="80" placeholder="edad" required>
+
+            <label>Deporte:</label>
+            <select name="deporte" required>
+                <option value="">Selecciona un deporte</option>
+                <option>Fútbol</option>
+                <option>Baloncesto</option>
+                
+                <option>Atletismo</option>
+            </select>
+
+            <label>Nivel de experiencia:</label>
+            <select name="nivel">
+                <option>Principiante</option>
+                <option>Intermedio</option>
+                <option>Avanzado</option>
+            </select>
+
+            <label>Comentarios o metas deportivas:</label>
+            <textarea name="comentarios" rows="3" placeholder="Mensaje"></textarea>
+
+            <button type="submit">Registrar</button>
+
+            <p class="success" id="mensajeExito" style="display:none;">¡Registro completado con éxito! 🏅</p>
+        </form>
+    </div>
+
+    <script>
+document.getElementById('formDeporte').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Número de WhatsApp al que enviar (puedes poner tu número)
+    const numero = "7571357308"; // <- reemplaza con tu número completo con código de país
+
+    // Obtener valores del formulario
+    const nombre = document.querySelector('input[name="nombre"]').value;
+    const edad = document.querySelector('input[name="edad"]').value;
+    const deporte = document.querySelector('select[name="deporte"]').value;
+    const nivel = document.querySelector('select[name="nivel"]').value;
+    const comentarios = document.querySelector('textarea[name="comentarios"]').value;
+
+    // Crear mensaje
+    const mensaje = `Hola, quiero registrar a un deportista:\n\nNombre: ${nombre}\nEdad: ${edad}\nDeporte: ${deporte}\nNivel: ${nivel}\nComentarios: ${comentarios}`;
+
+    // Abrir WhatsApp con mensaje
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+
+    // Mostrar mensaje de éxito (opcional)
+    document.getElementById('mensajeExito').style.display = 'block';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Notificación Push WhatsApp</title>
+</head>
+
+<body style="font-family: Arial; text-align:center; margin-top:40px;">
+
+    <h2>💬 Notificación tipo WhatsApp</h2>
+    <p>Llena el formulario y simula recibir una notificación tipo WhatsApp.</p>
+
+    <!-- ✅ FORMULARIO -->
+    <form id="contact-form" style="max-width:400px;margin:auto;text-align:left;">
+        <label>Nombre:</label>
+        <input id="nombre" type="text" required style="width:100%;padding:8px;margin-bottom:10px;">
+
+        <label>Correo:</label>
+        <input id="email" type="email" required style="width:100%;padding:8px;margin-bottom:10px;">
+
+        <label>Teléfono:</label>
+        <input id="telefono" type="text" style="width:100%;padding:8px;margin-bottom:10px;">
+
+        <label>Mensaje:</label>
+        <textarea id="mensaje" rows="4" required style="width:100%;padding:8px;margin-bottom:10px;"></textarea>
+
+        <button type="submit"
+            style="background:#25D366;color:white;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;">
+            Enviar mensaje y simular notificación
+        </button>
+    </form>
+
+
+<script>
+// --------------------------------------------------------
+// 🔧 REGISTRAR SERVICE WORKER (OBLIGATORIO PARA NOTIFICACIONES)
+// --------------------------------------------------------
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+}
+
+// --------------------------------------------------------
+// 📩 FORMULARIO + WhatsApp + Notificación Push
+// --------------------------------------------------------
+document.getElementById('contact-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const correo = document.getElementById('email').value.trim();
+    const telefono = document.getElementById('telefono').value.trim();
+    const mensaje = document.getElementById('mensaje').value.trim();
+
+    // 📦 Texto para WhatsApp
+    const texto = `Hola, soy ${nombre}.
+Mi correo es: ${correo}.
+Mi teléfono: ${telefono || 'No proporcionado'}.
+${mensaje}`;
+
+    const numeroWhatsApp = "7571073229";
+
+    // 🔗 Abrir WhatsApp
+    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank");
+
+    // --------------------------------------------------------
+    // 🔔 SIMULAR NOTIFICACIÓN PUSH
+    // --------------------------------------------------------
+    if ("Notification" in window && navigator.serviceWorker) {
+
+        const permiso = await Notification.requestPermission();
+
+        if (permiso === "granted") {
+
+            const reg = await navigator.serviceWorker.ready;
+
+            reg.showNotification("Nuevo formulario de YukuLink", {
+                body: `${nombre} te envió un mensaje Johnny . Revisa tu WhatsApp.`,
+                icon: "./img/icon-192x192.png",
+                badge: "./img/icon-192x192.png",
+                image: "./img/yuku.jpeg",
+                vibrate: [200, 100, 200],
+                actions: [
+                    { action: "ver", title: "Abrir WhatsApp" }
+                ],
+                tag: "yukulink-form",
+                renotify: true
+            });
+        }
+    }
+});
+</script>
+
+</body>
+</html>

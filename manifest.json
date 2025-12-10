@@ -1,0 +1,24 @@
+{
+    "name": "Mi Proyecto - PWA V2",
+    "short_name": "App PWA-V2",
+    "description": "Aplicación PWA de nuestra materia Aplicaciones web progresivas",
+    "background_color": "#FFFFFF",
+    "theme_color": "#FB314E",
+    "orientation": "portrait",
+    "display": "standalone",
+    "start_url": "./index.html?utm_source=web_app_manifest",
+    "scope": "./",
+    "lang": "es-MX",
+    "icons": [
+        {
+            "src": "Johnny.png",
+            "sizes": "1024x1024",
+            "type": "image/png"
+        },
+        {
+            "src": "Johnny.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
